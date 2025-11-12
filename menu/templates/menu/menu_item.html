@@ -1,0 +1,17 @@
+<li>
+  {% if active_item and node.item.id == active_item.id %}
+    <a href="{{ node.item.get_url }}" style="font-weight:bold; color:blue;">
+  {% else %}
+    <a href="{{ node.item.get_url }}">
+  {% endif %}
+    {{ node.item.name }}
+  </a>
+
+  {% if node.children and node.item.id in expanded_items %}
+    <ul>
+      {% for child in node.children %}
+        {% include "menu/menu_item.html" with node=child %}
+      {% endfor %}
+    </ul>
+  {% endif %}
+</li>
